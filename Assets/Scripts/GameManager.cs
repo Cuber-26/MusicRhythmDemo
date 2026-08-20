@@ -5,14 +5,16 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     // Start is called before the first frame update
+
+    private PlayerInput playerInput;
     void Start()
     {
-        Debug.Log("GameManager Started.");
+        playerInput = FindFirstObjectByType<PlayerInput>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 }
