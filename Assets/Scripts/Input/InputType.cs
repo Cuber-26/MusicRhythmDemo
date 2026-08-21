@@ -1,4 +1,4 @@
-public enum InputType
+public enum InputType         // °´¼üÉùÃ÷
 {
     Input0,
     Input1,

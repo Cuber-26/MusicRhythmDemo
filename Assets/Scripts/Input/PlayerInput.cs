@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class PlayerInput : MonoBehaviour
 {
-    private Queue<InputEvent> inputQueue = new Queue<InputEvent>();
-    private KeyCode[] inputKeys =
+    private Queue<InputEvent> inputQueue = new Queue<InputEvent>();   // 输入队列
+    private KeyCode[] inputKeys =          // 玩家输入按键，默认键位EFHI
     {
         KeyCode.E,
         KeyCode.F,
@@ -21,14 +21,14 @@ public class PlayerInput : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        CheckInput();
+        CheckInput();                       // 更新输入情况
     }
 
-    private void CheckInput()
+    private void CheckInput()               // 检查是否有输入
     {
-        for (int i = 0; i < inputKeys.Length; i++)
+        for (int i = 0; i < inputKeys.Length; i++)   // 四个键位逐个检查
         {
-            if (Input.GetKeyDown(inputKeys[i]))
+            if (Input.GetKeyDown(inputKeys[i]))      // 如果按下按键则在队列中添加输入信息
             {
                 InputEvent inputEvent = new InputEvent
                 {
@@ -42,12 +42,12 @@ public class PlayerInput : MonoBehaviour
         }
     }
 
-    public bool HasInput()
+    public bool HasInput()            // 判断当前是否还存在输入
     {
         return inputQueue.Count > 0;
     }
 
-    public InputEvent GetNextInput()
+    public InputEvent GetNextInput()  // 获取输入队列队首
     {
         return inputQueue.Dequeue();
     }

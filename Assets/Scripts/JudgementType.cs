@@ -1,4 +1,4 @@
-public enum JudgementType
+public enum JudgementType       // 判定类型声明
 {
     CriticalPerfect,
     Perfect,

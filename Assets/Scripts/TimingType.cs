@@ -1,4 +1,4 @@
-public enum TimingType
+public enum TimingType       // ÅÐ¶¨early/late
 {
     Early,
     Just,
