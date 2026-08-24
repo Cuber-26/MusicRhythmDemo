@@ -3,10 +3,12 @@ using UnityEngine;
 
 public class NoteManager : MonoBehaviour
 {
-    private List<Note> notes = new List<Note>();         // Note 数组，用于存放谱面信息
+    private List<Note> notes = new List<Note>();
+    [SerializeField]
+    private ChartData chartData;                         // 存放谱面信息
 
     public void AddNote(                                 // 添加新 note 的方法
-    float timestamp,                                     // 需要敲击的时刻，类型
+    double timestamp,                                    // 需要敲击的时刻，类型
     NoteType noteType = NoteType.Tap)
     {
         notes.Add(new Note
@@ -28,9 +30,9 @@ public class NoteManager : MonoBehaviour
 
     private void Start()
     {
-        AddNote(5.000f);
-        AddNote(10.000f);
-        AddNote(15.000f, NoteType.Break);
+        AddNote(5.000);
+        AddNote(10.000);
+        AddNote(15.000, NoteType.Break);
     }
 
     public int GetTapCount()                 // 获取 Tap 数

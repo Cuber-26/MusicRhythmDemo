@@ -33,7 +33,7 @@ public class PlayerInput : MonoBehaviour
                 InputEvent inputEvent = new InputEvent
                 {
                     InputType = (InputType)i,
-                    timestamp = Time.time
+                    timestamp = AudioSettings.dspTime
                 };
 
                 inputQueue.Enqueue(inputEvent);

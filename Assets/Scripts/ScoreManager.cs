@@ -13,7 +13,7 @@ public class ScoreManager : MonoBehaviour
 
     private void Start()              // ScoreManager 组件初始化
     {
-        noteManager = FindObjectOfType<NoteManager>();
+        InitializeScore();
     }
 
     public void InitializeScore()     // 分数计算初始化
@@ -91,6 +91,10 @@ public class ScoreManager : MonoBehaviour
         return unitScore;
     }
 
+    public float GetScore()                             // 获取已获得分数
+    {
+        return score;
+    }
     private float GetScoreMultiplier(                   // 获取判定分倍率: 由 note 类型和判定决定
     NoteType noteType,
     JudgementType judgementType)
@@ -176,6 +180,12 @@ public class ScoreManager : MonoBehaviour
         );
 
         score += noteScore;
+    }
+
+    public void ProcessJudgement(JudgementResult result)    // 根据判定结果产生实际判定
+    {
+        AddNoteScore(result.note, result.judgementType);    // 更新分数
+        UpdateCombo(result.judgementType);                  // 更新 Combo
     }
 
 }

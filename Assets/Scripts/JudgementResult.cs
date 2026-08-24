@@ -1,5 +1,7 @@
-public class JudgementResult               // 判定结果声明
+public class JudgementResult
 {
-    public JudgementType JudgementType;    // note 判定类型
-    public float offset;                   // 敲击偏差
+    public Note note;                     // 本次判定对应的 Note
+    public JudgementType judgementType;   // 判定等级
+    public TimingType timingType;         // Early / Just / Late / None
+    public double offset;                  // 输入与 Note 的时间偏差
 }
