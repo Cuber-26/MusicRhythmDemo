@@ -6,6 +6,12 @@ public class NoteManager : MonoBehaviour
     private List<Note> notes = new List<Note>();
     [SerializeField]
     private ChartData chartData;                         // 存放谱面信息
+    private TimingSettings timingSettings;
+
+    public void SetTimingSettings(TimingSettings settings)
+    {
+        timingSettings = settings;
+    }
 
     public void AddNote(                                 // 添加新 note 的方法
     double timestamp,                                    // 需要敲击的时刻，类型
@@ -30,9 +36,7 @@ public class NoteManager : MonoBehaviour
 
     private void Start()
     {
-        AddNote(5.000);
-        AddNote(10.000);
-        AddNote(15.000, NoteType.Break);
+
     }
 
     public int GetTapCount()                 // 获取 Tap 数
@@ -64,4 +68,44 @@ public class NoteManager : MonoBehaviour
 
         return count;
     }
+
+    public void LoadChartNotes()                  // 转换为实际判定的 note
+    {
+        notes.Clear();                            // 首先清空
+        
+        foreach (ChartSection section in chartData.sections)      // 对每个谱面段操作
+        {
+            double judgementStartTime = section.startTime;        // 调用这个谱面段开始的时刻
+
+            if (section.playMode == PlayMode.Echo)                // Echo 模式
+            {
+                double beatDuration = 60.0 / section.bpm;         // 计算每一拍时间
+
+                double sectionDuration =                          // 计算段落长度
+                    section.beatCount * beatDuration;
+
+                judgementStartTime += sectionDuration;            // 放完这段一遍才是真正判定的开始
+            }
+
+            foreach (Note note in section.notes)                  // 对于存在谱面段当中的每一个 note
+            {
+                Note judgementNote = new Note                     // 新建一个 note 对象
+                {
+                    timestamp =
+                        judgementStartTime
+                        + note.timestamp
+                        + timingSettings.bOffset,                 // note 的实际判定时间
+
+                    noteType = note.noteType                      // note 种类
+                };
+
+                notes.Add(judgementNote);                         // 在列表里添加这个 note
+            }
+        }
+
+        notes.Sort(
+            (a, b) => a.timestamp.CompareTo(b.timestamp)          // 对 note 进行排序
+        );
+    }
+
 }

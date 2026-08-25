@@ -5,6 +5,7 @@ using UnityEngine;
 public class PlayerInput : MonoBehaviour
 {
     private Queue<InputEvent> inputQueue = new Queue<InputEvent>();   // 输入队列
+
     private KeyCode[] inputKeys =          // 玩家输入按键，默认键位EFHI
     {
         KeyCode.E,
@@ -15,7 +16,7 @@ public class PlayerInput : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -30,6 +31,9 @@ public class PlayerInput : MonoBehaviour
         {
             if (Input.GetKeyDown(inputKeys[i]))      // 如果按下按键则在队列中添加输入信息
             {
+
+                double timestamp = AudioSettings.dspTime;
+
                 InputEvent inputEvent = new InputEvent
                 {
                     InputType = (InputType)i,

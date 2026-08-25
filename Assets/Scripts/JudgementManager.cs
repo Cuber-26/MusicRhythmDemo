@@ -7,11 +7,13 @@ public class JudgementManager : MonoBehaviour
     private NoteManager noteManager;               // 调用 noteManager 模块，获取谱面 note 信息
     private ScoreManager scoreManager;             // 调用 scoreManager 模块，以修改分数
     private TestLogger testLogger;                 // 调用 testLogger 模块，输出调试信息
+
     private int currentNoteIndex = 0;              // 当前判定的 note 是哪一个
     private bool isJudging = false;                // 当前判定功能是否工作
     private double judgingStartTime;               // 判定开始的时刻（对应后续关卡开始的时刻）
 
-    public void StartJudging(double startTime)      // 判定功能启动
+    public void StartJudging(                      // 判定功能开启，需要传入开始时刻
+    double startTime)
     {
         judgingStartTime = startTime;
         isJudging = true;
@@ -37,7 +39,7 @@ public class JudgementManager : MonoBehaviour
         //Debug.Log($"[JudgementManager] PlayerInput found: {playerInput != null}");
     }
 
-    void Update()
+    void LateUpdate()
     {
         if (!isJudging)
         {
@@ -72,6 +74,10 @@ public class JudgementManager : MonoBehaviour
         if (playerInput.HasInput())                   // 如果玩家有输入
         {
             InputEvent inputEvent = playerInput.GetNextInput();    // 调取第一个输入
+            Debug.Log(
+                $"[Input Test] Relative Time: " +
+                $"{inputEvent.timestamp - judgingStartTime:F3}s"
+            );
 
             double offset = GetOffset(inputEvent, currentNote);     // 计算击打延迟
             JudgementType judgement = GetJudgement(offset);        // 根据延迟算判定类型
@@ -109,7 +115,7 @@ public class JudgementManager : MonoBehaviour
     private double GetOffset(InputEvent inputEvent, Note note)       // 计算 offset
     {
         double inputTime = inputEvent.timestamp - judgingStartTime;  // 输入时刻 = 游戏运行时刻 - 判定开始时刻
-        return inputTime - note.timestamp;                           // 延迟 = 输入时刻 - note 在游戏中对应时刻
+        return inputTime - note.timestamp;                         // 延迟 = 输入时刻 - note 在游戏中对应时刻
     }
 
     private JudgementType GetJudgement(double offset)               // 计算判定类型
